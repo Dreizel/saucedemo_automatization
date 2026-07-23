@@ -21,3 +21,8 @@ class BasePage:
 
     def get_text(self, locator):
         return self.find(locator).text
+
+    def find_all(self, locator):
+        return self.wait.until(
+            lambda driver: driver.find_elements(*locator)
+        )

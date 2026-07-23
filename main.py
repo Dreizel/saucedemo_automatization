@@ -1,7 +1,3 @@
-from selenium import webdriver
-from selenium.webdriver.chrome.service import Service
-from webdriver_manager.chrome import ChromeDriverManager
-
 from config.settings import (
     BASE_URL,
     USERNAME,
@@ -9,18 +5,14 @@ from config.settings import (
     SELECTED_PRODUCTS
 )
 
+from pages.cart_page import CartPage
 from pages.login_page import LoginPage
+from core.driver_manager import DriverManager
 from pages.inventory_page import InventoryPage
 
 
 def main():
-    driver = webdriver.Chrome(
-        service=Service(
-            ChromeDriverManager().install()
-        )
-    )
-
-    driver.maximize_window()
+    driver = DriverManager.create_driver()
 
     login_page = LoginPage(driver)
 
@@ -51,8 +43,18 @@ def main():
 
     removed_product = selected_products.pop(1)
 
-    for product in selected_products:
-        print(product)
+    print(
+        f"Removed from memory: {removed_product.name}"
+    )
+
+    cart_page = CartPage(driver)
+    cart_page.open_cart()
+
+    print(driver.current_url)
+
+    cart_page.sync_with_products(selected_products)
+
+    print(cart_page.get_product_names())
 
     input("Нажмите Enter для закрытия браузера...")
 
