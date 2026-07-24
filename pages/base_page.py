@@ -26,3 +26,8 @@ class BasePage:
         return self.wait.until(
             lambda driver: driver.find_elements(*locator)
         )
+
+    def type(self, locator, text):
+        element = self.find(locator)
+        element.clear()
+        element.send_keys(text)
